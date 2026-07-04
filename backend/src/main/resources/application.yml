@@ -41,7 +41,7 @@ spring:
     mongodb:
       # Production: mongodb+srv://user:pass@cluster.mongodb.net/groovecast?retryWrites=true
       # Local dev:  mongodb://localhost:27017/groovecast
-      uri: mongodb+srv://ronilaufer7_db_user:uYDoZDohdaWEV3lC@groovecast-sdk.kxnsvcn.mongodb.net/groovecast_db?appName=GrooveCast-SDK
+      uri: <Enter your mongo uri here>
 
       # Automatically create indexes declared with @Indexed / @CompoundIndex
       # on @Document classes at startup. Safe to leave on for MVP.
