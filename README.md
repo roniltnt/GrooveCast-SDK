@@ -109,14 +109,13 @@ AudioMetrics.startPlayback(TrackInfo.Builder(trackId = "t-1", audioUrl = streamU
 
 ## 📚 Deep Dive Documentation
 
-Full API references, SDK integration guide, aggregation pipeline internals, deployment instructions, and configuration options are in the [`docs/`](docs/) directory.
+For a comprehensive look at the project's inner workings, check out the official documentation and the video demonstration.
 
-| Document | Description |
+| Resource | Description |
 |---|---|
-| [`docs/sdk-integration.md`](docs/sdk-integration.md) | Android SDK lifecycle, configuration, and wire format |
-| [`docs/api-reference.md`](docs/api-reference.md) | All backend endpoints with request/response schemas |
-| [`docs/architecture.md`](docs/architecture.md) | Design decisions, MongoDB upsert strategy, aggregation pipeline |
-| [`docs/deployment.md`](docs/deployment.md) | Backend on Koyeb, portal on Vercel/Netlify, environment variables |
+| [**DOCS.md**](./DOCS.md) | The complete developer guide, including the offline-first architecture, ExoPlayer SDK integration, and full REST API reference. |
+| [**System Demo Video**](./GrooveCast-SDK.mp4) | A complete visual walkthrough of the Android SDK in action, WorkManager background syncing, and real-time React portal updates. |
+| [**GrooveCast-SDK.docx**](./GrooveCast-SDK.docx) | A shareable, highly formatted version of the developer documentation. |
 
 ---
 
