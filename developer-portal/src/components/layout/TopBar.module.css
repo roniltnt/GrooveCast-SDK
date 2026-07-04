@@ -1,0 +1,15 @@
+.topBar {
+  @apply h-14 shrink-0 flex items-center gap-3 px-5 border-b border-white/[0.06] bg-black/30 backdrop-blur-sm z-20 relative;
+}
+
+.apiKeyBadge {
+  @apply font-mono text-[11px] text-slate-600 bg-white/[0.04] border border-white/[0.06] rounded-lg px-2.5 py-1;
+}
+
+.noKeyBadge {
+  @apply text-[11px] text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg px-2.5 py-1;
+}
+
+.liveDot {
+  @apply w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse;
+}

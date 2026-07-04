@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Audio streaming and heartbeat network delivery -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Offline-sync: WorkManager reads network state before retrying -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:label="GrooveCast Demo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+
+        <!--
+            GrooveCast SDK services and the GrooveCastInitializer ContentProvider
+            are declared in the SDK's own AndroidManifest.xml (inside the .aar)
+            and are automatically merged here by the Android Gradle Plugin at
+            build time — no manual declarations needed in this file for them.
+        -->
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>

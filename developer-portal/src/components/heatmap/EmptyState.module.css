@@ -1,0 +1,15 @@
+.wrapper {
+  @apply flex flex-col items-center justify-center h-full gap-6 text-center px-8;
+}
+
+.iconWrap {
+  @apply w-20 h-20 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center;
+}
+
+.title {
+  @apply text-slate-200 font-medium text-lg;
+}
+
+.description {
+  @apply text-slate-500 text-sm max-w-xs leading-relaxed;
+}

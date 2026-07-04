@@ -1,0 +1,43 @@
+.tableWrapper {
+  @apply overflow-hidden rounded-xl border border-white/[0.07];
+}
+
+.theadRow {
+  @apply border-b border-white/[0.07] bg-white/[0.025];
+}
+
+.th {
+  @apply text-left px-4 py-3 text-[11px] text-slate-500 font-medium uppercase tracking-wider whitespace-nowrap;
+}
+
+.tbody {
+  @apply divide-y divide-white/[0.04];
+}
+
+.dataRow {
+  @apply hover:bg-white/[0.025] transition-colors;
+}
+
+.td {
+  @apply px-4 py-3;
+}
+
+.trackIdBtn {
+  @apply font-mono text-xs text-indigo-400 hover:text-indigo-300 hover:underline disabled:no-underline disabled:cursor-default text-left max-w-[120px] truncate block;
+}
+
+.sessionId {
+  @apply font-mono text-xs text-slate-400 truncate max-w-[88px];
+}
+
+.copyBtn {
+  @apply shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-slate-600 hover:text-slate-400;
+}
+
+.recoveredBadge {
+  @apply inline-flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap;
+}
+
+.fatalBadge {
+  @apply inline-flex items-center gap-1 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap;
+}

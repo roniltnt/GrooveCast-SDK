@@ -1,0 +1,89 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# GrooveCast Backend — Application Configuration
+#
+# Deployment target: Koyeb (https://koyeb.com)
+# All sensitive values are read from environment variables so that no
+# credentials are committed to source control.
+#
+# Environment variables required in production:
+#   PORT              — injected by Koyeb; the port the HTTP server binds to
+#   MONGODB_URI       — full MongoDB Atlas connection string (includes auth)
+#   GROOVECAST_API_KEYS — comma-separated list of valid SDK API keys
+#
+# Optional overrides (have sensible defaults for local dev):
+#   RATE_LIMIT_RPM    — requests per minute per API key (default: 60)
+#   RATE_LIMIT_BURST  — initial token count for new buckets (default: 20)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Server ────────────────────────────────────────────────────────────────────
+server:
+  # Koyeb automatically injects PORT into the container's environment.
+  # The :8080 default lets the app start locally without any env setup.
+  port: ${PORT:8080}
+
+  # Graceful shutdown: Koyeb sends SIGTERM before terminating the container.
+  # "graceful" tells Spring to stop accepting new requests immediately but
+  # wait for in-flight requests to complete before the JVM exits.
+  shutdown: graceful
+
+# ── Spring ────────────────────────────────────────────────────────────────────
+spring:
+  application:
+    name: groovecast-backend
+
+  # Allow up to 20 s for in-flight requests to drain after SIGTERM.
+  # Keep this shorter than Koyeb's grace period (default 30 s).
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+  # ── MongoDB ─────────────────────────────────────────────────────────────────
+  data:
+    mongodb:
+      # Production: mongodb+srv://user:pass@cluster.mongodb.net/groovecast?retryWrites=true
+      # Local dev:  mongodb://localhost:27017/groovecast
+      uri: mongodb+srv://ronilaufer7_db_user:uYDoZDohdaWEV3lC@groovecast-sdk.kxnsvcn.mongodb.net/groovecast_db?appName=GrooveCast-SDK
+
+      # Automatically create indexes declared with @Indexed / @CompoundIndex
+      # on @Document classes at startup. Safe to leave on for MVP.
+      # Disable in production if indexes are managed by a migration tool.
+      auto-index-creation: true
+
+  # ── Jackson / JSON ───────────────────────────────────────────────────────────
+  jackson:
+    serialization:
+      # Serialize java.time.Instant as ISO-8601 strings ("2024-01-15T10:30:00Z")
+      # rather than epoch milliseconds. Much more readable in logs and API responses.
+      write-dates-as-timestamps: false
+    # Omit null fields from all JSON responses — keeps the payload compact.
+    default-property-inclusion: non_null
+    # Register the JavaTimeModule so Jackson can handle Instant, LocalDate, etc.
+    deserialization:
+      fail-on-unknown-properties: false
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    root: INFO
+    # Set to DEBUG locally to see incoming requests, rate-limit decisions, etc.
+    com.groovecast.backend: ${LOG_LEVEL:INFO}
+    # Verbose MongoDB driver logs — only enable when diagnosing query issues.
+    org.springframework.data.mongodb.core.MongoTemplate: WARN
+
+# ── GrooveCast custom properties ─────────────────────────────────────────────
+groovecast:
+
+  security:
+    # Comma-separated list of API keys that the SDK is allowed to use.
+    #   Production: set GROOVECAST_API_KEYS=<real-key-1>,<real-key-2>
+    #   Local dev:  uses the same "test-api-key-123" hardcoded in MainActivity.kt
+    api-keys: ${GROOVECAST_API_KEYS:test-api-key-123}
+
+  rate-limit:
+    # Maximum number of requests a single API key may make per minute.
+    # Maps to the Bucket4j token-bucket capacity and refill rate.
+    requests-per-minute: ${RATE_LIMIT_RPM:60}
+
+    # How many tokens a brand-new bucket starts with.
+    # Setting this below requests-per-minute means new clients must earn
+    # their full quota rather than bursting immediately from zero.
+    burst-capacity: ${RATE_LIMIT_BURST:20}

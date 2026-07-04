@@ -1,0 +1,19 @@
+.card {
+  @apply bg-white/[0.03] rounded-2xl p-5 flex items-start gap-4;
+}
+
+.iconWrap {
+  @apply w-10 h-10 rounded-xl flex items-center justify-center shrink-0;
+}
+
+.label {
+  @apply text-slate-500 text-xs uppercase tracking-wider mb-1.5;
+}
+
+.value {
+  @apply font-bold text-2xl leading-none truncate;
+}
+
+.sub {
+  @apply text-slate-600 text-xs mt-1.5 truncate;
+}

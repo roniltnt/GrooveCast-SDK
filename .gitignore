@@ -1,0 +1,53 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+# NEVER commit these — they contain real credentials
+backend/.env
+backend/.env.*
+
+# Vite / React dev environment (API keys)
+developer-portal/.env.local
+developer-portal/.env.*.local
+developer-portal/.env
+
+# Android local machine config (SDK path, signing keys)
+android-sdk/local.properties
+*.jks
+*.keystore
+
+# ── Android / Gradle build output ─────────────────────────────────────────────
+android-sdk/.gradle/
+android-sdk/groovecast-sdk/.gradle/
+android-sdk/demo-app/build/
+android-sdk/groovecast-sdk/build/
+android-sdk/build/
+
+# JVM crash dumps and heap dumps
+*.hprof
+
+# ── Spring Boot / Maven build output ──────────────────────────────────────────
+backend/target/
+
+# ── React / Node ───────────────────────────────────────────────────────────────
+developer-portal/node_modules/
+developer-portal/dist/
+
+# ── IDE ────────────────────────────────────────────────────────────────────────
+# Android Studio / IntelliJ (keep *.xml shared settings, ignore volatile state)
+android-sdk/.idea/workspace.xml
+android-sdk/.idea/tasks.xml
+android-sdk/.idea/caches/
+android-sdk/.idea/shelf/
+android-sdk/.idea/dictionaries/
+android-sdk/.idea/usage.statistics.xml
+android-sdk/.idea/dynamic.classpath
+
+# VS Code workspace
+backend/.vscode/
+.vscode/
+
+# ── Claude Code session state ──────────────────────────────────────────────────
+.claude/
+
+# ── OS generated ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini

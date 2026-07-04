@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    GrooveCast SDK — AndroidManifest.xml
+
+    This manifest is merged into the host app's manifest at build time by the
+    Android Gradle Plugin manifest merger. Everything declared here is automatically
+    inherited by every app that depends on the SDK.
+
+    Permissions: declared with the minimum set required. Host apps that do not need
+    a specific feature (e.g. POST_NOTIFICATIONS on API < 33) will have the permission
+    ignored silently by the platform.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ── Networking ──────────────────────────────────────────────────────── -->
+
+    <!-- Required for batch ingest (POST /api/v1/ingest/batch) and offline sync retries. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Required by NetworkUtils.kt to check connectivity before attempting a network flush. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ── Background playback ─────────────────────────────────────────────── -->
+
+    <!-- Required to keep ExoPlayer's MediaSessionService alive in the background. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!--
+        Required on Android 10+ (API 29+) to declare that this foreground service
+        is for media playback. Without this, the service is killed when the app
+        goes to the background on newer devices.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- ── WorkManager / offline sync ─────────────────────────────────────── -->
+
+    <!--
+        Prevents the CPU from sleeping while OfflineSyncWorker is draining the
+        Room heartbeat queue. WorkManager automatically acquires this lock;
+        this permission enables it.
+    -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- ── Notifications ───────────────────────────────────────────────────── -->
+
+    <!--
+        Android 13+ (API 33+) requires explicit user permission to post notifications.
+        Required for the media playback notification shown in the system tray.
+        The host app must request this at runtime via ActivityCompat.requestPermissions.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+
+        <!--
+            ════════════════════════════════════════════════════════════════════
+            androidx.startup — Automatic SDK Initialization
+            ════════════════════════════════════════════════════════════════════
+
+            InitializationProvider is a ContentProvider that the framework starts
+            before Application.onCreate(). It discovers every Initializer registered
+            here and calls create() on each one in dependency order.
+
+            IMPORTANT: tools:node="merge" is mandatory. Without it, the manifest
+            merger would see two <provider> elements with the same android:name
+            (one from the SDK, one potentially from the host app or another library)
+            and fail with a merge conflict.
+
+            The android:authorities value uses the ${applicationId} placeholder so it
+            is unique per host app. Do NOT hardcode a package name here.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+
+            <!--
+                Registers GrooveCastInitializer with the startup library.
+                When InitializationProvider starts, it reads all <meta-data> children
+                whose value is "androidx.startup" and calls create() on each named class.
+
+                To disable automatic initialization (e.g. for GDPR consent gates), the
+                host app can override this entry in its own manifest with tools:node="remove":
+
+                    <meta-data
+                        android:name="com.groovecast.sdk.initializer.GrooveCastInitializer"
+                        tools:node="remove" />
+
+                After opting out, call:
+                    AppInitializer.getInstance(context)
+                        .initializeComponent(GrooveCastInitializer::class.java)
+                at the appropriate point in the host app's flow.
+            -->
+            <meta-data
+                android:name="com.groovecast.sdk.initializer.GrooveCastInitializer"
+                android:value="androidx.startup" />
+
+        </provider>
+
+        <!--
+            ════════════════════════════════════════════════════════════════════
+            GrooveCast Playback Service (Media3 MediaSessionService)
+            ════════════════════════════════════════════════════════════════════
+
+            GrooveCastPlaybackService extends MediaSessionService and is responsible
+            for keeping ExoPlayer alive when the host app moves to the background.
+            It owns the MediaSession and the system media notification.
+
+            Implementation: see ExoPlayerManager.kt (next implementation step).
+
+            android:foregroundServiceType="mediaPlayback" is required on API 29+
+            for the service to remain running during background audio output.
+
+            android:exported="true" allows the system's media controller
+            (Bluetooth, lock screen, Android Auto) to connect to the session.
+        -->
+        <service
+            android:name="com.groovecast.sdk.playback.GrooveCastPlaybackService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>
